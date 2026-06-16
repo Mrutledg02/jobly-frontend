@@ -1,38 +1,237 @@
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-image: url("./images/jobly-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
 .App {
+  min-height: 100vh;
+}
+
+.NavBar {
+  background-color: white;
+  height: 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  border-bottom: 1px solid #ddd;
+}
+
+.NavBar-brand {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  color: #222;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background-color 0.15s ease;
+}
+
+.NavBar-brand:hover {
+  background-color: #f2f2f2;
+  color: #111;
+}
+
+.NavBar-links {
+  display: flex;
+  align-items: stretch;
+}
+
+.NavBar-links a {
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  color: #222;
+  text-decoration: none;
+  font-size: 14px;
+  border-left: 1px solid #eee;
+  transition: background-color 0.15s ease;
+}
+
+.NavBar-links a:hover {
+  background-color: #f2f2f2;
+  color: #111;
+}
+
+.NavBar-links a.active {
+  font-weight: bold;
+  background-color: #f7f7f7;
+}
+
+.Home {
+  color: white;
+  text-align: center;
+  margin-top: 220px;
+
+  text-shadow:
+    2px 2px 4px rgba(0, 0, 0, 0.8),
+    0 0 15px rgba(0, 0, 0, 0.5);
+}
+
+.Home h1 {
+  font-size: 46px;
+  font-weight: 500;
+
+  text-shadow:
+    3px 3px 8px rgba(0,0,0,0.8);
+}
+
+.Home p,
+.Home h2 {
+  text-shadow:
+    2px 2px 6px rgba(0,0,0,0.8);
+}
+
+.Home-content {
+  display: inline-block;
+  padding: 25px 40px;
+  border-radius: 10px;
+
+  background-color: rgba(0, 0, 0, 0.35);
+
+  backdrop-filter: blur(2px);
+}
+
+button {
+  background-color: #0d6efd;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+button:disabled {
+  background-color: #aaa;
+  cursor: not-allowed;
+}
+
+form {
+  background-color: white;
+  width: 450px;
+  margin: 80px auto;
+  padding: 25px;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+input {
+  width: 95%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.SearchForm {
+  background: none;
+  width: 650px;
+  margin: 25px auto;
+  padding: 0;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+}
+
+.SearchForm input {
+  flex: 1;
+  margin: 0;
+}
+
+.SearchForm button {
+  margin-left: 10px;
+}
+
+.CompanyList,
+.JobList,
+.CompanyDetail {
+  width: 70%;
+  margin: 25px auto;
+}
+
+.CompanyCard {
+  display: block;
+  background-color: white;
+  padding: 18px;
+  margin-bottom: 10px;
+  border-radius: 2px;
+  text-decoration: none;
+  color: #333;
+}
+
+.CompanyCard:hover {
+  background-color: #f7fbff;
+}
+
+.CompanyCard h3 {
+  margin-top: 0;
+  margin-bottom: 5px;
+  color: #0d6efd;
+  font-size: 16px;
+}
+
+.CompanyCard p {
+  margin: 0;
+  color: #555;
+  font-size: 14px;
+}
+
+.JobCard {
+  position: relative;
+}
+
+.JobCard button {
+  position: absolute;
+  right: 20px;
+  top: 45px;
+}
+
+.CompanyDetail {
+  width: 60%;
+  margin: 35px auto;
+}
+
+.CompanyDetail h1 {
   color: white;
+  text-align: center;
+  margin-bottom: 15px;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 1);
 }
 
-.App-link {
-  color: #61dafb;
+.CompanyDetail > p {
+  color: white;
+  text-align: center;
+  font-size: 16px;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 1);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.JobCard {
+  background-color: white;
+  padding: 18px;
+  margin-bottom: 15px;
+  border-radius: 2px;
+  position: relative;
+  min-height: 70px;
+}
+
+.JobCard h3 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  color: #222;
+  font-size: 15px;
+}
+
+.JobCard p {
+  margin: 4px 0;
+  color: #333;
+  font-size: 13px;
+}
+
+.JobCard button {
+  position: absolute;
+  right: 18px;
+  top: 32px;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: bold;
 }
